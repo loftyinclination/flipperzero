@@ -31,6 +31,35 @@ impl<T> UnsafeRecord<T> {
     }
 }
 
+#[cfg(feature = "alloc")]
+extern crate alloc;
+#[cfg(feature = "alloc")]
+use alloc::boxed::Box;
+
+#[non_exhaustive]
+pub enum CreateRecordError {
+    AlreadyExists,
+}
+
+#[cfg(feature = "alloc")]
+impl<T: Sync> UnsafeRecord<T> {
+    /// Tries to create a record.
+    ///
+    /// # Safety
+    ///
+    /// `T` must live as long as any accesses to it.
+    pub unsafe fn create(name: &'static CStr, data: T) -> Result<Self, CreateRecordError> {
+        let name_ptr = name.as_ptr();
+        if unsafe { crate::furi_record_exists(name_ptr) } {
+            Err(CreateRecordError::AlreadyExists)
+        } else {
+            let raw = Box::into_non_null(Box::new(data));
+            unsafe { crate::furi_record_create(name_ptr, raw.as_ptr().cast()) };
+            Ok(Self { name, raw })
+        }
+    }
+}
+
 impl<T> Clone for UnsafeRecord<T> {
     fn clone(&self) -> Self {
         // SAFETY: Opening a record multiple times just increases its reference count.

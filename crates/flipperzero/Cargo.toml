@@ -86,7 +86,7 @@ miri = ["embedded-graphics", "bt-hci/test"]
 ## extern crate alloc;
 ## extern crate flipperzero_alloc;
 ## ```
-alloc = []
+alloc = ["flipperzero-sys/alloc"]
 not-miri = []
 
 #! ## Utilities
