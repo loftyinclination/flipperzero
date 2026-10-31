@@ -61,7 +61,7 @@ document-features = { workspace = true, optional = true }
 [dev-dependencies]
 flipperzero-alloc.workspace = true
 flipperzero-rt.workspace = true
-embedded-graphics = "0.8.0"
+embedded-graphics = "0.8.2"
 
 # Toolbox
 crc32fast = { version = "1", default-features = false }
