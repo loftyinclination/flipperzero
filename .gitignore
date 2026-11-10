@@ -4,3 +4,4 @@
 .direnv/
 /target/
 .nvim.lua
+crates/rt/flipperzero-rt-nostrip.ld
