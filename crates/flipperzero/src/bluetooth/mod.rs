@@ -9,16 +9,20 @@ use ufmt::derive::uDebug;
 
 #[cfg(not(miri))]
 pub mod beacon;
-#[cfg(feature = "alloc")]
+#[cfg(all(feature = "alloc", feature = "bt-hci"))]
 pub mod handler;
-#[cfg(feature = "alloc")]
+#[cfg(all(feature = "alloc", feature = "bt-hci"))]
 pub mod hci;
+#[cfg(feature = "bt-hci")]
 pub mod profile;
 #[cfg(not(miri))]
 pub mod test_patterns;
 
+#[cfg(feature = "bt-hci")]
 pub use bt_hci;
+#[cfg(feature = "bt-hci")]
 pub use bt_hci::event;
+#[cfg(feature = "bt-hci")]
 pub use bt_hci::param;
 
 /// Returns `true` if core2 (which runs Bluetooth) is alive.

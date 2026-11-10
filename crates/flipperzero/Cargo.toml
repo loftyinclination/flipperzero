@@ -38,7 +38,8 @@ chrono = { version = "0.4.45", default-features = false, optional = true }
 bt-hci = {
     git = "https://github.com/loftyinclination/bt-hci",
     branch = "stm32",
-    features = ["ufmt", "serde"]
+    features = ["ufmt", "serde"],
+    optional = true,
 }
 
 uuid = { version = "1.16", default-features = false }
@@ -98,6 +99,9 @@ xbm = []
 
 ## Enable embedded-graphics driver
 embedded-graphics = ["dep:embedded-graphics-core"]
+
+## Allow for sending bluetooth requests and handling responses from the coprocessor of the STM32WB55
+bt-hci = ["dep:bt-hci"]
 
 [lints.rust]
 rust_2024_compatibility = "warn"
